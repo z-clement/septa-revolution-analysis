@@ -23,6 +23,7 @@ section heading and read that range.
 | `docs/outline.md` | Research questions, data sources, milestones (M0-M7) with checks, method pitfalls, publishing plan | Starting a milestone; checking a method against the pitfalls list |
 | `docs/decisions.md` | Owner's method decisions and reasoning | Any task touching a definition or method choice |
 | `docs/learning-log.md` | Owner's per-session notes | Rarely; the owner writes it |
+| `docs/notes/` | Claude's exploration findings (facts, no decisions), one file per topic | Before re-exploring data; `m1-feed-exploration.md` covers GTFS versions, coverage, school trips, shuttles |
 
 ## Who writes what
 
