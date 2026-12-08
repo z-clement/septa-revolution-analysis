@@ -1,0 +1,30 @@
+# GTFS feed registry: one table per feed version used in the analysis.
+# Code looks feeds up by label, so adding Phase 2 and 3 later (M7) means
+# adding a table here, not editing code.
+#
+# Fields:
+#   file          zip name in data/raw/
+#   version       SEPTA release tag
+#   downloaded    date you downloaded it (YYYY-MM-DD)
+#   service_date  the ordinary weekday you analyze this feed on
+#   source        URL you downloaded from
+#   notes         anything unusual (holidays, other service changes)
+#
+# Fill in the TODOs; the reasoning behind each service_date goes in
+# docs/decisions.md.
+
+[feeds.pre_phase1]
+file = "gtfs_public_v202608091.zip"
+version = "v202608091"
+downloaded = "TODO"
+service_date = "TODO"
+source = "TODO"
+notes = ""
+
+[feeds.post_phase1]
+file = "gtfs_public_v202611220.zip"
+version = "v202611220"
+downloaded = "TODO"
+service_date = "TODO"
+source = "TODO"
+notes = ""
