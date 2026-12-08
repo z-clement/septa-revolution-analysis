@@ -92,7 +92,7 @@ Each milestone ends in something you can show. Tick the checks when they pass.
 - **Claude:** may write the scaffolding, pyproject, ruff and pytest config, and CI.
 - **Skills:** project setup, writing down decisions.
 
-* [ ] Repo builds and an empty test passes in CI
+* [x] Repo builds and an empty test passes in CI
 
 ### M1. Get the feeds and see what changed
 

@@ -16,15 +16,15 @@
 [feeds.pre_phase1]
 file = "gtfs_public_v202608091.zip"
 version = "v202608091"
-downloaded = "TODO"
-service_date = "TODO"
-source = "TODO"
+downloaded = "2026-12-08"
+service_date = 2026-08-12
+source = "https://github.com/septadev/GTFS/releases/tag/v202608091"
 notes = ""
 
 [feeds.post_phase1]
-file = "gtfs_public_v202611220.zip"
-version = "v202611220"
-downloaded = "TODO"
-service_date = "TODO"
-source = "TODO"
+file = "gtfs_public_v202608233.zip"
+version = "v202608233"
+downloaded = "2026-12-08"
+service_date = 2026-08-26
+source = "https://github.com/septadev/GTFS/releases/tag/v202608233"
 notes = ""
