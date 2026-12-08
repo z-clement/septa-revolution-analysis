@@ -16,6 +16,9 @@ dist/
 data/raw/
 data/interim/
 
+# DuckDB extensions (installed per project; see src/septa_analysis/db.py)
+.duckdb/
+
 # r5py / R5 caches and Java crash logs
 *.mapdb
 *.mapdb.p

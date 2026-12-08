@@ -70,7 +70,8 @@ def active_service_ids(
     return (regular - removed) | added
 
 
-def _read_optional(feed: feeds.Feed, mode: feeds.Mode, table: str, **kw):
+def read_optional(feed: feeds.Feed, mode: feeds.Mode, table: str, **kw):
+    """feeds.read_table, or None if the feed lacks that table."""
     try:
         return feeds.read_table(feed, mode, table, **kw)
     except FileNotFoundError:
@@ -98,8 +99,8 @@ def route_summary(
     frames = []
     for mode in feeds.MODES:
         sids = active_service_ids(
-            _read_optional(feed, mode, "calendar", **kw),
-            _read_optional(feed, mode, "calendar_dates", **kw),
+            read_optional(feed, mode, "calendar", **kw),
+            read_optional(feed, mode, "calendar_dates", **kw),
             day,
         )
         trips = feeds.read_table(
