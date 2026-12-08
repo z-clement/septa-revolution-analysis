@@ -25,7 +25,7 @@ The New Bus Network, formerly Bus Revolution, is SEPTA's first full bus network 
 
 | Phase | Date | What changed |
 | --- | --- | --- |
-| 1 | August 23–24, 2026 | 2 new routes (72 Cheltenham Ave, 76), 6 route extensions including Route 45 to the Navy Yard, 7 routes eliminated |
+| 1 | August 23–24, 2026 | 2 new routes (72 Cheltenham Ave, 76), 13 routes with routing changes including Route 45 to the Navy Yard, 14 with frequency changes, 7 routes discontinued (SEPTA's Phase 1 graphic; see `config/phase_changes.toml`) |
 | 2 | February 2027 (planned) | Not yet published in detail |
 | 3 | June 2027 (planned) | Not yet published in detail |
 
@@ -92,7 +92,7 @@ Each milestone ends in something you can show. Tick the checks when they pass.
 - **Claude:** may write the scaffolding, pyproject, ruff and pytest config, and CI.
 - **Skills:** project setup, writing down decisions.
 
-* [ ] Repo builds and an empty test passes in CI
+* [x] Repo builds and an empty test passes in CI
 
 ### M1. Get the feeds and see what changed
 
@@ -100,8 +100,8 @@ Each milestone ends in something you can show. Tick the checks when they pass.
 - **Claude:** explains GTFS calendar tables and service IDs, reviews the diff code.
 - **Skills:** GTFS internals, writing testable data code.
 
-* [ ] A table of every changed route that matches SEPTA's list of Phase 1 changes
-* [ ] A map of added, removed and changed routes
+* [x] A table of every changed route that matches SEPTA's list of Phase 1 changes
+* [x] A map of added, removed and changed routes
 
 ### M2. Test SEPTA's frequent-service claim
 

@@ -1,0 +1,17 @@
+# Route changes SEPTA published for each New Bus Network phase, keyed by
+# the feeds.toml label of the feed where the changes first appear.
+# Owner's decision (docs/decisions.md, M1): these lists decide which routes
+# count as phase changes; other differences between feeds are background
+# schedule changes.
+#
+# Transcribed from SEPTA's Phase 1 graphic
+# (data/raw/septa_phase1_changes_20261208.png, from
+# https://www.septa.org/news/bus-network-phase-one/). Some route numbers
+# are highlighted red in the graphic; it has no legend, so the highlight is
+# not recorded here.
+
+[post_phase1]
+new = ["72", "76"]
+routing = ["17", "25", "44", "45", "49", "52", "53", "57", "60", "61", "64", "79", "105"]
+frequency = ["4", "17", "25", "32", "39", "44", "45", "49", "53", "57", "60", "64", "73", "79"]
+discontinued = ["35", "47M", "62", "78", "80", "89", "106"]
