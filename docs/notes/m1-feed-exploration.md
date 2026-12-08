@@ -6,8 +6,8 @@ feeds, no decisions. Decisions go in `docs/decisions.md`.
 Method: unpacked each zip's `google_bus.zip` and `google_rail.zip`, applied
 the GTFS calendar rule per date (calendar.txt pattern, minus
 calendar_dates.txt removals, plus additions), counted active trips by route.
-Feeds examined: `v202608091` and `v202608232`. `v202608233` was not unpacked;
-its contents below come from SEPTA's release notes.
+Feeds examined: `v202608091`, `v202608232` and `v202608233` (233 added the
+same day, after the owner downloaded it).
 
 ## Feed versions
 
@@ -16,7 +16,9 @@ its contents below come from SEPTA's release notes.
 - **`v202608232` is missing T2-T5 weekday service** (896 trips on Tue Aug 18
   in the pre feed, 0 on Aug 25-26 in 232). `v202608233` (published Aug 21)
   notes: "Adds T2, T3, T4, and T5 weekday service missing from v202608232.
-  Adjusts Route 201 weekday schedules." Use 233 as the post-Phase-1 feed.
+  Adjusts Route 201 weekday schedules." Verified in 233: T2-T5 run 982
+  weekday trips on Aug 25-26 (T2 250, T3 266, T4 196, T5 270). 233 is the
+  registered post-Phase-1 feed.
 - `v202608091` is the final revision of the pre-launch period
   (Aug 9-22 for bus/Metro).
 - Later releases (Sep-Nov) are labeled "Fall Bus-Metro" with further
@@ -42,8 +44,8 @@ No date is covered by both bus feeds: pick a comparable weekday in each.
 ## Weekday service by date (active trips, bus/Metro feed)
 
 - Pre (091): about 14,660-14,675 trips, 141-142 routes on Aug 10-21 weekdays.
-- Post (232): about 13,914-13,938 trips, 157-158 routes on weekdays from
-  Aug 24 (excluding the missing T2-T5, so 233 will be higher).
+- Post (233): about 14,897-14,921 trips, 161-162 routes on weekdays
+  Aug 24-Sep 4. (232, missing T2-T5: about 13,914-13,938 trips.)
 - Regional Rail: 634 weekday trips on Aug 17-21 (pre) and Aug 24-Sep 4
   (post), using the same weekday service IDs. Aug 10-14 has 630. Rail's
   fall schedule (Paoli/Thorndale change) starts Sep 6.
@@ -54,7 +56,8 @@ No date is covered by both bus feeds: pick a comparable weekday in each.
 - **School trips:** 400-series routes (409-495) appear only in the post feed,
   in calendar_dates-only services 33610/33710, 34010/34110, 341510/341610,
   on every school weekday from Aug 24. 67 trips per weekday (Aug 25-26).
-  They account for much of the 141 -> 157 weekday route count.
+  They account for much of the rise in weekday active routes
+  (141 pre -> 161 in 233).
 - **Construction shuttles (all suburban):**
   - Aug 1-14: West Trenton Line cut at Yardley, `WTR_BUS` shuttle.
   - Aug 15-23: Norristown Line bridge work, `NOR_BUS` shuttle.
