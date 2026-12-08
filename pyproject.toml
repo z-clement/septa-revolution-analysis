@@ -1,0 +1,36 @@
+[project]
+name = "septa-revolution-analysis"
+version = "0.1.0"
+description = "How SEPTA's New Bus Network changed transit access in Philadelphia"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Distribution is named after the repo; the import name stays short.
+module-name = "septa_analysis"
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import sorting, B bugbear (likely bugs),
+# UP pyupgrade (modern syntax), SIM simplifications, PD pandas pitfalls.
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "PD"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]

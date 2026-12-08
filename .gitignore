@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data: raw downloads and cleaned inputs are rebuilt from sources.
+# data/outputs/ is committed (small, published results).
+data/raw/
+data/interim/
+
+# r5py / R5 caches and Java crash logs
+*.mapdb
+*.mapdb.p
+hs_err_pid*.log
+
+# Secrets (Census API key goes in .env)
+.env
+.env.*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Claude Code local files
+.claude/settings.local.json
