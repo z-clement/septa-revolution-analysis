@@ -9,9 +9,10 @@ Unit of analysis:
 - Travel times are fine-grained and will use hexes. Every demographic will be on the block group level. Hexes will be weighted with population for the aggregation to block group. Those population numbers will come from Philly city data. Jobs are at the census block level, so there will be 3 total units of analysis.
 
 ## M1
-- service dates in `config/feeds.toml` are set to `Aug 12` and `Aug 26` to check weekday availability for both before and after. There are no extra B2 services, neither is a holiday, the regional rail is running a normal summer schedule, and it's close to the date the bus network changed.
+- service dates in `config/feeds.toml` are set to `Aug 12 2026` and `Aug 26 2026s` to check weekday availability for both before and after. There are no extra B2 services, neither is a holiday, the regional rail is running a mostly normal summer schedule, and it's close to the date the bus network changed.
 - Differences that exist between the two are:
-    - School trips on the post date (school was out of session on the pre date)
+    - School trips on the post date (school was out of session on the pre date), they'll be included in the analysis.
     - M1 line is cut to different stops both before and after
     - West Trenton line is cut at Yardley in the pre snapshot
-    - Route 201's weekday schedule is changed in post snapshot.
+- `v202608233` is chosen over `v202608232` because the latter is missing trolley routes.
+- 82 routes "changed" between the pre and post snapshots. These need to be differentiated between regular schedule adjustments and the Phase 1 plan changes. We use Septa's published change list as the deciding factor.
