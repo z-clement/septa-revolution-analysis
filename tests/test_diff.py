@@ -177,3 +177,97 @@ def test_route_summary_requires_a_date(tmp_path):
     feed = feeds.Feed("f", "f.zip", "v1", None, None, "")
     with pytest.raises(ValueError, match="service_date"):
         diff.route_summary(feed, raw_dir=tmp_path, interim_dir=tmp_path)
+
+
+# --- SEPTA's published change lists ------------------------------------------
+
+
+@pytest.fixture
+def tagged():
+    before = _summary(
+        [
+            ("bus", "RT", "RT", "Rerouted", "3", False, 10, ["1"]),
+            ("bus", "FQ", "FQ", "More trips", "3", False, 10, ["1"]),
+            ("bus", "BOTH", "B", "Both", "3", False, 10, ["1"]),
+            ("bus", "FLAT", "F", "Listed, no change", "3", False, 10, ["1"]),
+            ("bus", "GONE", "G", "Gone", "3", False, 10, ["1"]),
+            ("bus", "BG", "BG", "Background", "3", False, 10, ["1"]),
+            ("rail", "RT", "RT", "Rail, same id", "2", False, 10, ["1"]),
+        ]
+    )
+    after = _summary(
+        [
+            ("bus", "RT", "RT", "Rerouted", "3", False, 10, ["1", "2"]),
+            ("bus", "FQ", "FQ", "More trips", "3", False, 12, ["1"]),
+            ("bus", "BOTH", "B", "Both", "3", False, 12, ["2"]),
+            ("bus", "FLAT", "F", "Listed, no change", "3", False, 10, ["1"]),
+            ("bus", "NEW", "N", "New", "3", False, 10, ["9"]),
+            ("bus", "BG", "BG", "Background", "3", False, 11, ["1"]),
+            ("rail", "RT", "RT", "Rail, same id", "2", False, 10, ["1"]),
+        ]
+    )
+    changes = {
+        "new": ["NEW"],
+        "routing": ["RT", "BOTH", "FLAT"],
+        "frequency": ["FQ", "BOTH"],
+        "discontinued": ["GONE"],
+    }
+    result = diff.tag_phase_changes(diff.compare(before, after), changes)
+    return {(r["mode"], r["route_id"]): r for r in result.to_dicts()}
+
+
+def test_tag_phase_changes_names_change_types(tagged):
+    assert tagged[("bus", "RT")]["phase_change"] == "routing"
+    assert tagged[("bus", "BOTH")]["phase_change"] == "routing;frequency"
+    assert tagged[("bus", "NEW")]["phase_change"] == "new"
+    assert tagged[("bus", "GONE")]["phase_change"] == "discontinued"
+
+
+def test_tag_phase_changes_checks_diff_agrees(tagged):
+    for key in ["RT", "FQ", "BOTH", "NEW", "GONE"]:
+        assert tagged[("bus", key)]["phase_list_agrees"] is True
+    # Listed as a routing change, but serves the same stops.
+    assert tagged[("bus", "FLAT")]["phase_list_agrees"] is False
+
+
+def test_tag_phase_changes_leaves_unlisted_and_rail_null(tagged):
+    for key in [("bus", "BG"), ("rail", "RT")]:
+        assert tagged[key]["phase_change"] is None
+        assert tagged[key]["phase_list_agrees"] is None
+
+
+def test_load_phase_changes(tmp_path):
+    path = tmp_path / "phase_changes.toml"
+    path.write_text('[post]\nnew = ["72"]\nrouting = [45]\n')
+    changes = diff.load_phase_changes("post", path)
+    assert changes == {
+        "new": ["72"],
+        "routing": ["45"],  # numbers become strings
+        "frequency": [],
+        "discontinued": [],
+    }
+    assert diff.load_phase_changes("other", path) is None
+
+
+def test_load_phase_changes_rejects_unknown_types(tmp_path):
+    path = tmp_path / "phase_changes.toml"
+    path.write_text('[post]\nrerouted = ["45"]\n')
+    with pytest.raises(ValueError, match="rerouted"):
+        diff.load_phase_changes("post", path)
+
+
+def test_missing_from_diff():
+    d = _summary([("bus", "A", "A", "A", "3", False, 1, ["1"])])
+    result = diff.compare(d, d)
+    assert diff.missing_from_diff(result, {"new": ["A", "Z"]}) == ["Z"]
+
+
+def test_repo_phase1_list_matches_graphic_counts():
+    """Guard against transcription slips in config/phase_changes.toml."""
+    changes = diff.load_phase_changes("post_phase1")
+    assert {k: len(v) for k, v in changes.items()} == {
+        "new": 2,
+        "routing": 13,
+        "frequency": 14,
+        "discontinued": 7,
+    }

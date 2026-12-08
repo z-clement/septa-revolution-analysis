@@ -2,8 +2,10 @@
 
 Responsibility: given two feeds and a service date for each, report every
 route active on either date, with its trips and stops served that day, and
-classify it as added, removed, changed or unchanged. Results are written to
-data/outputs/ so published numbers trace to a file.
+classify it as added, removed, changed or unchanged. If
+config/phase_changes.toml lists SEPTA's published changes for the after
+feed, tag each listed route and check the diff agrees. Results are written
+to data/outputs/ so published numbers trace to a file.
 
 Run: uv run python -m septa_analysis.diff [before_label] [after_label]
 
@@ -11,6 +13,7 @@ Inputs come from feeds.py; this module does not read zips itself.
 """
 
 import sys
+import tomllib
 from datetime import date
 from pathlib import Path
 
@@ -210,6 +213,76 @@ def compare(before: pl.DataFrame, after: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+# Change types in config/phase_changes.toml, and what the diff must show for
+# each listed route to agree with SEPTA's list.
+PHASE_CHANGE_TYPES = ("new", "routing", "frequency", "discontinued")
+_AGREES = {
+    "new": pl.col("status") == "added",
+    "discontinued": pl.col("status") == "removed",
+    "routing": (pl.col("stops_added") > 0) | (pl.col("stops_removed") > 0),
+    "frequency": pl.col("trip_change") != 0,
+}
+
+
+def load_phase_changes(
+    after_label: str, path: Path = paths.CONFIG / "phase_changes.toml"
+) -> dict[str, list[str]] | None:
+    """SEPTA's published change lists for the feed labeled `after_label`.
+
+    Returns {change_type: [route_id, ...]}, or None if the file has no entry
+    for that label.
+    """
+    if not path.exists():
+        return None
+    with path.open("rb") as f:
+        entry = tomllib.load(f).get(after_label)
+    if entry is None:
+        return None
+    unknown = set(entry) - set(PHASE_CHANGE_TYPES)
+    if unknown:
+        raise ValueError(f"Unknown change types in {path.name}: {sorted(unknown)}")
+    return {k: [str(r) for r in entry.get(k, [])] for k in PHASE_CHANGE_TYPES}
+
+
+def tag_phase_changes(
+    diff: pl.DataFrame, changes: dict[str, list[str]]
+) -> pl.DataFrame:
+    """Add SEPTA's published change types to a diff (bus routes only).
+
+    New columns: phase_change ("routing;frequency", "new", ...; null if the
+    route isn't on SEPTA's list) and phase_list_agrees (whether the diff
+    shows every change type listed; null if not listed).
+    """
+    is_bus = pl.col("mode") == "bus"
+    tagged = diff.with_columns(
+        *[
+            (is_bus & pl.col("route_id").is_in(changes.get(t, []))).alias(f"_{t}")
+            for t in PHASE_CHANGE_TYPES
+        ]
+    )
+    listed = pl.any_horizontal(*[pl.col(f"_{t}") for t in PHASE_CHANGE_TYPES])
+    names = pl.concat_list(
+        *[
+            pl.when(pl.col(f"_{t}")).then(pl.lit(t)).otherwise(None)
+            for t in PHASE_CHANGE_TYPES
+        ]
+    ).list.drop_nulls()
+    agrees = pl.all_horizontal(
+        *[~pl.col(f"_{t}") | _AGREES[t] for t in PHASE_CHANGE_TYPES]
+    )
+    return tagged.with_columns(
+        pl.when(listed).then(names.list.join(";")).alias("phase_change"),
+        pl.when(listed).then(agrees).alias("phase_list_agrees"),
+    ).drop([f"_{t}" for t in PHASE_CHANGE_TYPES])
+
+
+def missing_from_diff(diff: pl.DataFrame, changes: dict[str, list[str]]) -> list[str]:
+    """Routes on SEPTA's list that aren't active on either service date."""
+    present = set(diff.filter(pl.col("mode") == "bus")["route_id"].to_list())
+    listed = {r for ids in changes.values() for r in ids}
+    return sorted(listed - present)
+
+
 def run(
     before_label: str = "pre_phase1",
     after_label: str = "post_phase1",
@@ -220,6 +293,9 @@ def run(
     before = feeds.get_feed(before_label, registry)
     after = feeds.get_feed(after_label, registry)
     result = compare(route_summary(before), route_summary(after))
+    changes = load_phase_changes(after_label)
+    if changes is not None:
+        result = tag_phase_changes(result, changes)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"route_diff_{before_label}_{after_label}.csv"
@@ -230,6 +306,15 @@ def run(
         f"{after.version} ({after.service_date})"
     )
     print(result.group_by("mode", "status", "is_school").len().sort(pl.all()))
+    if changes is not None:
+        listed = result.filter(pl.col("phase_change").is_not_null())
+        disagree = listed.filter(~pl.col("phase_list_agrees"))["route_id"].to_list()
+        print(
+            f"SEPTA list: {listed.height} routes tagged, "
+            f"disagreeing with diff: {disagree or 'none'}, "
+            f"not in either feed on its date: "
+            f"{missing_from_diff(result, changes) or 'none'}"
+        )
     print(f"Wrote {out}")
     return out
 

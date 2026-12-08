@@ -1,183 +1,183 @@
-mode,route_id,route_short_name,route_long_name,route_type,is_school,status,trips_before,trips_after,trip_change,stops_before,stops_after,stops_added,stops_removed
-bus,409,409,59th-Balitmore to 84th-Crane,3,true,added,0,1,1,0,49,49,0
-bus,411,411,74th-Elmwood to 46th-Ludlow,3,true,added,0,1,1,0,44,44,0
-bus,415,415,46th-Ludlow to Passyunk-Elmwood,3,true,added,0,1,1,0,24,24,0
-bus,426,426,Torresdale-Bridge to 10th-Lycoming,3,true,added,0,2,2,0,84,84,0
-bus,428,428,Richmond-Venango to 10th-Lycomng,3,true,added,0,2,2,0,55,55,0
-bus,433,433,Castor-Cottman to 10th-Lycomng,3,true,added,0,2,2,0,156,156,0
-bus,438,438,Germantown to Upper Roxborough,3,true,added,0,2,2,0,52,52,0
-bus,439,439,Germantown to Roxborough,3,true,added,0,4,4,0,55,55,0
-bus,441,441,Andorra/Roxborough to Broad-Vine,3,true,added,0,2,2,0,77,77,0
-bus,442,442,Henry-Roberts to Barren Hill,3,true,added,0,1,1,0,58,58,0
-bus,445,445,Roxborough to Frankford Transit Ctr,3,true,added,0,1,1,0,86,86,0
-bus,446,446,Henry-Cinnaminsn to Junipr-Commerce,3,true,added,0,3,3,0,110,110,0
-bus,447,447,Frankford TC to Henry-Cinnaminson,3,true,added,0,3,3,0,132,132,0
-bus,448,448,Broad-Vine to Upper Roxborough,3,true,added,0,2,2,0,82,82,0
-bus,450,450,Frankford-Linden to Bustletn-Verree,3,true,added,0,2,2,0,89,89,0
-bus,452,452,Academy-Medford to Bustleton-Verree,3,true,added,0,2,2,0,85,85,0
-bus,461,461,Bustleton-Verree to Academy-Chalfnt,3,true,added,0,2,2,0,94,94,0
-bus,462,462,Welsh-Bridal to Academy-Chalfont,3,true,added,0,2,2,0,117,117,0
-bus,475,475,Bustltn-County Ln to Verree-Marchmn,3,true,added,0,4,4,0,81,81,0
-bus,476,476,Southamptn-Blvd to Verree-Marchman,3,true,added,0,4,4,0,71,71,0
-bus,477,477,Academy-Comly to Verree-Marchman,3,true,added,0,4,4,0,61,61,0
-bus,478,478,Welsh-Blvd to Verree-Marchman,3,true,added,0,5,5,0,39,39,0
-bus,484,484,Holy Redmr Hosptl to Cottmn-Torrsdl,3,true,added,0,2,2,0,110,110,0
-bus,490,490,Fox Chase Loop to Verree-Marchman,3,true,added,0,2,2,0,40,40,0
-bus,492,492,Bustletn-Rennard to Verree-Marchman,3,true,added,0,9,9,0,55,55,0
-bus,495,495,Southmptn-Worthngtn to 10th-Lycomng,3,true,added,0,2,2,0,205,205,0
-bus,72,72,Cedarbrook Plaza to Frankford Trans,3,false,added,0,66,66,0,102,102,0
-bus,76,76,Rising Sun-Olney to Columbus Comm,3,false,added,0,69,69,0,147,147,0
-bus,1,1,Parx Casino to 54th-City,3,false,changed,52,54,2,250,251,1,0
-bus,103,103,Ardmore to 69th St Transit Center,3,false,changed,57,57,0,87,89,3,1
-bus,104,104,West Chester U to 69th St TC,3,false,changed,109,109,0,222,224,3,1
-bus,105,105,Paoli to 69th St Transit Center,3,false,changed,53,71,18,101,181,116,36
-bus,107,107,Lawrence Park to 69th St TC,3,false,changed,41,47,6,188,190,3,1
-bus,108,108,UPS/Airport to 69th St Transit Ctr,3,false,changed,159,159,0,166,173,8,1
-bus,109,109,Chester Transit Ctr to 69th St TC,3,false,changed,119,119,0,156,157,3,2
-bus,110,110,Penn State U to 69th St Transit Ctr,3,false,changed,72,77,5,146,148,3,1
-bus,111,111,Chadds Ford to 69th St Transit Ctr,3,false,changed,63,64,1,133,132,1,2
-bus,112,112,DCCC to 69th St Transit Center,3,false,changed,53,53,0,95,96,1,0
-bus,113,113,Claymont TC to 69th St Transit Ctr,3,false,changed,151,151,0,279,280,2,1
-bus,115,115,DCCC/Darby Transit Ctr to Airport,3,false,changed,44,47,3,240,240,0,0
-bus,120,120,Cheyney U to 69th St Transit Center,3,false,changed,18,26,8,150,151,1,0
-bus,123,123,King of Prussia to 69th St TC,3,false,changed,53,53,0,62,63,1,0
-bus,124,124,Chesterbrook to 13th-Market,3,false,changed,55,55,0,89,87,12,14
-bus,125,125,Valley Forge to 13th-Market,3,false,changed,64,64,0,88,86,12,14
-bus,126,126,Lawrence Park via Manoa to 69th TC,3,false,changed,40,40,0,112,113,1,0
-bus,129,129,Frankford-Knights to Oxford Valley,3,false,changed,35,35,0,201,202,1,0
-bus,14,14,FTC to Neshaminy/Oxford Valley,3,false,changed,165,173,8,222,217,3,8
-bus,150,150,Parx Casino to Plymouth Meeting,3,false,changed,11,10,-1,11,11,0,0
-bus,17,17,Front-Mkt to 20-Johnston,3,false,changed,190,174,-16,115,93,0,22
-bus,18,18,Fox Chase to Cedarbrook Plaza,3,false,changed,185,196,11,216,217,1,0
-bus,19,19,Torresdale Station to Frankford TC,3,false,changed,49,49,0,177,157,0,20
-bus,2,2,20-Johnston to Pulaski-Hunting Park,3,false,changed,125,127,2,177,177,0,0
-bus,20,20,Philadelphia Mills to Frankford TC,3,false,changed,146,151,5,229,232,3,0
-bus,25,25,Frankford TC to Front-Spring Garden,3,false,changed,105,149,44,190,147,30,73
-bus,26,26,Frankford TC to Chelten Av Station,3,false,changed,153,183,30,218,219,1,0
-bus,27,27,Broad-Carpenter to Plymouth Meeting,3,false,changed,113,120,7,156,156,0,0
-bus,28,28,Fern Rock TC to Torresdale-Cottman,3,false,changed,64,65,1,203,203,0,0
-bus,29,29,Pier 70 to 33rd-Dickinson,3,false,changed,144,147,3,73,73,0,0
-bus,3,3,33rd-Cecil B. Moore to Frankford TC,3,false,changed,165,171,6,144,144,0,0
-bus,30,30,Gray 30th St Station to 69th St TC,3,false,changed,59,59,0,120,121,2,1
-bus,31,31,City Hall to 76th-City,3,false,changed,88,88,0,161,164,7,4
-bus,310,310,Horsham Loop,3,false,changed,34,35,1,31,31,0,0
-bus,32,32,Broad-Carpenter to Ridge-Lyceum,3,false,changed,161,96,-65,156,157,1,0
-bus,33,33,5th-Market to 23rd-Venango,3,false,changed,184,185,1,104,104,0,0
-bus,37,37,Chester Transit Ctr to Broad-Snyder,3,false,changed,107,107,0,186,187,1,0
-bus,39,39,Richmond-Cumberland to 33rd-Dauphin,3,false,changed,92,70,-22,114,114,0,0
-bus,4,4,Broad-Pattison to Fern Rock TC,3,false,changed,101,73,-28,202,202,0,0
-bus,41,41,Chelten-Wissahckn to Richmnd-Orthdx,3,false,changed,76,76,0,154,155,1,0
-bus,43,43,Richmond-Cumberland to 50th-Parksde,3,false,changed,90,98,8,115,115,0,0
-bus,44,44,Front-Market to Ardmore,3,false,changed,104,64,-40,189,118,4,75
-bus,45,45,Navy Yard/Brd-Oregon to 12th-Noble,3,false,changed,199,164,-35,77,96,20,1
-bus,46,46,58th-Baltimore to 63rd-Malvern,3,false,changed,155,142,-13,65,64,0,1
-bus,47,47,Whitman Plaza to 5th-Godfrey,3,false,changed,214,238,24,199,200,1,0
-bus,48,48,Front-Market to 27th-Allegheny,3,false,changed,150,150,0,123,121,0,2
-bus,49,49,33rd-Dauphin to 40th-Baltimore,3,false,changed,112,93,-19,118,93,64,89
-bus,51,51,Plymth Mtg/Chestnt Hill to Olney TC,3,false,changed,172,187,15,172,173,1,0
-bus,52,52,49th-Woodlnd to Wiss TC/Parksd Lp,3,false,changed,222,223,1,190,131,0,59
-bus,53,53,Emlen-Carpenter to Rich-Westmorland,3,false,changed,86,91,5,119,149,54,24
-bus,54,54,Richmond-Cambria to 33rd-Dauphin,3,false,changed,134,130,-4,107,107,0,0
-bus,56,56,23rd-Venango to Torresdale-Cottman,3,false,changed,192,194,2,160,164,4,0
-bus,57,57,WhitmnPlz to RisngSun-Olney/FernRck,3,false,changed,163,158,-5,261,257,9,13
-bus,58,58,Neshaminy/Somerton to Frankford TC,3,false,changed,167,170,3,275,276,1,0
-bus,59,59,Castor-Bustleton to Arrott TC,11,false,changed,136,146,10,73,73,0,0
-bus,60,60,Wiss TC/35-Algny to Rich-Westmrlnd,3,false,changed,191,227,36,109,125,23,7
-bus,61,61,9th-Market to Manayunk,3,false,changed,124,119,-5,136,152,33,17
-bus,63,63,Lanknau/Overbrk to ColCom/FdCtr,3,false,changed,197,212,15,216,217,1,0
-bus,64,64,50th-Parkside to Pier 70,3,false,changed,120,139,19,159,145,8,22
-bus,65,65,Germantown-Chelten to 69th St TC,3,false,changed,166,166,0,130,132,3,1
-bus,66,66,Frankford TC to Frankford-Knights,11,false,changed,266,282,16,91,91,0,0
-bus,67,67,Phila Mills/Bustletn to Frankfrd TC,3,false,changed,118,133,15,265,267,2,0
-bus,68,68,Broad-Oregon to UPS/69th St TC,3,false,changed,80,82,2,158,159,2,1
-bus,70,70,Frank-Grg/Torsdl-Cottmn to FernRock,3,false,changed,158,174,16,185,187,2,0
-bus,73,73,Frankford TC to Richmnd-Westmorelnd,3,false,changed,102,75,-27,68,69,1,0
-bus,79,79,Columbus Commons to 29th-Snyder,3,false,changed,159,176,17,69,101,37,5
-bus,8,8,Olney TC to Frankford TC,3,false,changed,64,71,7,26,28,2,0
-bus,82,82,Wisshkn TC/Henry-Midvl to FrankfdTC,3,false,changed,181,201,20,145,146,1,0
-bus,84,84,Bustletn-CountyLn/PhilaMills to FTC,3,false,changed,77,87,10,271,272,1,0
-bus,88,88,Bethayres/Frankford-Gregg to FTC,3,false,changed,72,77,5,185,186,1,0
-bus,9,9,4th-Walnut to Andorra,3,false,changed,107,109,2,110,111,1,0
-bus,94,94,Montgomery Mall to Chestnut Hill,3,false,changed,27,31,4,95,95,0,0
-bus,BLVDDIR,BLVDDIR,Blvd Direct Neshaminy Mall to FTC,3,false,changed,141,151,10,20,20,0,0
-bus,D1,D1,Route 101,0,false,changed,100,102,2,69,70,1,0
-bus,D2,D2,Route 102,0,false,changed,98,110,12,50,51,1,0
-bus,K,K,Ridge-Midvale to Arrott Transit Ctr,3,false,changed,142,152,10,171,171,0,0
-bus,L1_OWL,L1 OWL,Midnight-5am Service (Bus) for L1,3,false,changed,39,39,0,56,56,4,4
-bus,M1,M1,Norristown High Speed Line Local,1,false,changed,126,126,0,42,44,2,0
-bus,M1_BUS,M1 Bus,NHSL Shuttle Bus,3,false,changed,126,130,4,2,5,3,0
-bus,T2,T2,13th St Yeadon or Darby Transit Center,0,false,changed,222,250,28,60,60,0,0
-bus,T3,T3,13th St to Yeadon or Darby Transit Center,0,false,changed,234,266,32,91,91,0,0
-bus,T5,T5,13th St to 80th St/Eastwick,0,false,changed,244,270,26,82,82,0,0
-bus,106,106,Paoli to 69th St Transit Center,3,false,removed,38,0,-38,174,0,0,174
-bus,35,35,Manayunk Roxborough Loop,3,false,removed,17,0,-17,60,0,0,60
-bus,47M,47M,Whitmn Plz to 7th-Spg Grd via 9thSt,3,false,removed,31,0,-31,84,0,0,84
-bus,62,62,9th-Market to Andorra,3,false,removed,8,0,-8,116,0,0,116
-bus,78,78,Express Cornwells Hghts to Ctr City,3,false,removed,2,0,-2,6,0,0,6
-bus,80,80,Express Horsham to Olney TC,3,false,removed,7,0,-7,37,0,0,37
-bus,89,89,Front-Dauphin to Arrott Transit Ctr,3,false,removed,76,0,-76,170,0,0,170
-bus,WTR_BUS,WTR Bus,West Trenton Shuttle Bus,3,false,removed,38,0,-38,2,0,0,2
-bus,114,114,Wawa Station to Darby Transit Ctr,3,false,unchanged,66,66,0,254,254,0,0
-bus,117,117,Penn State U to I-95 Industrial Pk,3,false,unchanged,67,67,0,191,191,0,0
-bus,118,118,Newtown Square to Chester TC,3,false,unchanged,29,29,0,129,129,0,0
-bus,119,119,Cheyney U to Chester Transit Center,3,false,unchanged,36,36,0,166,166,0,0
-bus,12,12,Columbus-Dock to 50th-Woodland,3,false,unchanged,98,98,0,95,95,0,0
-bus,127,127,Trenton Transit Ctr to OxfordValley,3,false,unchanged,26,26,0,122,122,0,0
-bus,128,128,Neshaminy to Oxford Valley Mall,3,false,unchanged,21,21,0,165,165,0,0
-bus,130,130,BCCC to Frankford-Knights,3,false,unchanged,33,33,0,165,165,0,0
-bus,131,131,Audubon to Norristown Transit Ctr,3,false,unchanged,46,46,0,67,67,0,0
-bus,132,132,Telford to Montgomery Mall,3,false,unchanged,28,28,0,107,107,0,0
-bus,133,133,Frankford-Knights to Bensalem,3,false,unchanged,11,11,0,51,51,0,0
-bus,135,135,West Chester TC to Coatesville,3,false,unchanged,31,31,0,134,134,0,0
-bus,139,139,Limerick to King of Prussia,3,false,unchanged,32,32,0,113,113,0,0
-bus,16,16,City Hall to Cheltenham-Ogontz,3,false,unchanged,107,107,0,162,162,0,0
-bus,201,201,Ft Wash Office Ctr to Fort Wash Sta,3,false,unchanged,33,33,0,27,27,0,0
-bus,204,204,Eagleview to Paoli Train Station,3,false,unchanged,24,24,0,83,83,0,0
-bus,206,206,Commons at Great Vly to Paoli Sta,3,false,unchanged,15,15,0,48,48,0,0
-bus,21,21,Columbus-Dock to 69th St TC,3,false,unchanged,202,202,0,128,128,0,0
-bus,22,22,Warminster/Willow Grove to Olney TC,3,false,unchanged,93,93,0,228,228,0,0
-bus,23,23,11th Market to Chestnut Hill,3,false,unchanged,225,225,0,205,205,0,0
-bus,24,24,Southamptn/Rockldge to Frankford TC,3,false,unchanged,72,72,0,183,183,0,0
-bus,38,38,5th-Market to Wissahickon TC,3,false,unchanged,93,93,0,138,138,0,0
-bus,40,40,2nd-Lombard to Conshohocken-Monumnt,3,false,unchanged,159,159,0,175,175,0,0
-bus,42,42,2nd-Spruce to 61st-Pine/Wycombe,3,false,unchanged,216,216,0,148,148,0,0
-bus,5,5,2nd-Market to Frankford Transit Ctr,3,false,unchanged,96,96,0,116,116,0,0
-bus,50,50,Parx to Frankford Transit Center,3,false,unchanged,66,66,0,128,128,0,0
-bus,55,55,Doylestown/Willow Grove to Olney TC,3,false,unchanged,120,120,0,262,262,0,0
-bus,6,6,Cheltenham-Ogontz to Olney TC,3,false,unchanged,172,172,0,59,59,0,0
-bus,7,7,Pier 70 to 33rd-Dauphin,3,false,unchanged,103,103,0,219,219,0,0
-bus,71,71,Broad-Erie to Cheltenham-Ogontz,3,false,unchanged,109,109,0,161,161,0,0
-bus,75,75,Wayne Junct to Arrott Transit Ctr,11,false,unchanged,92,92,0,93,93,0,0
-bus,77,77,Roosevelt-Cottman to Chestnut Hill,3,false,unchanged,26,26,0,172,172,0,0
-bus,81,81,Broad-Erie to Cheltenham-Ogntz,3,false,unchanged,107,107,0,137,137,0,0
-bus,90,90,Plymouth Mtng. to Norristown TC,3,false,unchanged,33,33,0,100,100,0,0
-bus,92,92,West Chester to King of Prussia,3,false,unchanged,24,24,0,160,160,0,0
-bus,93,93,Pottstown to Norristown Transit Ctr,3,false,unchanged,51,51,0,142,142,0,0
-bus,95,95,Gulph Mills to Willow Grove Mall,3,false,unchanged,29,29,0,164,164,0,0
-bus,96,96,Lansdale to Norristown Transit Ctr,3,false,unchanged,66,66,0,103,103,0,0
-bus,97,97,Chestnut Hill to Norristown TC,3,false,unchanged,40,40,0,147,147,0,0
-bus,98,98,Plymouth Mtng to Norristown TC,3,false,unchanged,60,60,0,75,75,0,0
-bus,99,99,Phoenixville to Norristown TC,3,false,unchanged,62,62,0,127,127,0,0
-bus,B1,B1,Broad Street Line Local,1,false,unchanged,280,280,0,43,43,0,0
-bus,B1_OWL,B1 OWL,Midnight-5am Service (Bus) for B1,3,false,unchanged,49,49,0,58,58,0,0
-bus,B2,B2,Broad Street Line Express,1,false,unchanged,118,118,0,15,15,0,0
-bus,B3,B3,Broad-Ridge Spur,1,false,unchanged,170,170,0,15,15,0,0
-bus,G1,G1,63rd-Girard to Richmond-Westmorelnd,0,false,unchanged,232,232,0,115,115,0,0
-bus,L1,L1,Market-Frankford Line All Stops,1,false,unchanged,332,332,0,56,56,0,0
-bus,LUCYGO,LUCYGO,Gold Loop through University City,3,false,unchanged,49,49,0,18,18,0,0
-bus,LUCYGR,LUCYGR,Green Loop through University City,3,false,unchanged,43,43,0,20,20,0,0
-bus,T1,T1,13th St to 63rd-Malvern/Overbrook,0,false,unchanged,228,228,0,73,73,0,0
-bus,T4,T4,13th St to Darby Transit Center,0,false,unchanged,196,196,0,91,91,0,0
-rail,WTR,WTR,West Trenton Line,2,false,changed,38,42,4,20,21,1,0
-rail,AIR,AIR,Airport Line,2,false,unchanged,78,78,0,10,10,0,0
-rail,CHE,CHE,Chestnut Hill East Line,2,false,unchanged,41,41,0,14,14,0,0
-rail,CHW,CHW,Chestnut Hill West Line,2,false,unchanged,42,42,0,14,14,0,0
-rail,CYN,CYN,Cynwyd Line,2,false,unchanged,12,12,0,5,5,0,0
-rail,FOX,FOX,Fox Chase Line,2,false,unchanged,41,41,0,10,10,0,0
-rail,LAN,LAN,Lansdale/Doylestown Line,2,false,unchanged,56,56,0,29,29,0,0
-rail,MED,MED,Media/Wawa Line,2,false,unchanged,56,56,0,20,20,0,0
-rail,NOR,NOR,Manayunk/Norristown Line,2,false,unchanged,53,53,0,17,17,0,0
-rail,PAO,PAO,Paoli/Thorndale Line,2,false,unchanged,65,65,0,26,26,0,0
-rail,TRE,TRE,Trenton Line,2,false,unchanged,52,52,0,15,15,0,0
-rail,WAR,WAR,Warminster Line,2,false,unchanged,51,51,0,16,16,0,0
-rail,WIL,WIL,Wilmington/Newark Line,2,false,unchanged,45,45,0,22,22,0,0
+mode,route_id,route_short_name,route_long_name,route_type,is_school,status,trips_before,trips_after,trip_change,stops_before,stops_after,stops_added,stops_removed,phase_change,phase_list_agrees
+bus,409,409,59th-Balitmore to 84th-Crane,3,true,added,0,1,1,0,49,49,0,,
+bus,411,411,74th-Elmwood to 46th-Ludlow,3,true,added,0,1,1,0,44,44,0,,
+bus,415,415,46th-Ludlow to Passyunk-Elmwood,3,true,added,0,1,1,0,24,24,0,,
+bus,426,426,Torresdale-Bridge to 10th-Lycoming,3,true,added,0,2,2,0,84,84,0,,
+bus,428,428,Richmond-Venango to 10th-Lycomng,3,true,added,0,2,2,0,55,55,0,,
+bus,433,433,Castor-Cottman to 10th-Lycomng,3,true,added,0,2,2,0,156,156,0,,
+bus,438,438,Germantown to Upper Roxborough,3,true,added,0,2,2,0,52,52,0,,
+bus,439,439,Germantown to Roxborough,3,true,added,0,4,4,0,55,55,0,,
+bus,441,441,Andorra/Roxborough to Broad-Vine,3,true,added,0,2,2,0,77,77,0,,
+bus,442,442,Henry-Roberts to Barren Hill,3,true,added,0,1,1,0,58,58,0,,
+bus,445,445,Roxborough to Frankford Transit Ctr,3,true,added,0,1,1,0,86,86,0,,
+bus,446,446,Henry-Cinnaminsn to Junipr-Commerce,3,true,added,0,3,3,0,110,110,0,,
+bus,447,447,Frankford TC to Henry-Cinnaminson,3,true,added,0,3,3,0,132,132,0,,
+bus,448,448,Broad-Vine to Upper Roxborough,3,true,added,0,2,2,0,82,82,0,,
+bus,450,450,Frankford-Linden to Bustletn-Verree,3,true,added,0,2,2,0,89,89,0,,
+bus,452,452,Academy-Medford to Bustleton-Verree,3,true,added,0,2,2,0,85,85,0,,
+bus,461,461,Bustleton-Verree to Academy-Chalfnt,3,true,added,0,2,2,0,94,94,0,,
+bus,462,462,Welsh-Bridal to Academy-Chalfont,3,true,added,0,2,2,0,117,117,0,,
+bus,475,475,Bustltn-County Ln to Verree-Marchmn,3,true,added,0,4,4,0,81,81,0,,
+bus,476,476,Southamptn-Blvd to Verree-Marchman,3,true,added,0,4,4,0,71,71,0,,
+bus,477,477,Academy-Comly to Verree-Marchman,3,true,added,0,4,4,0,61,61,0,,
+bus,478,478,Welsh-Blvd to Verree-Marchman,3,true,added,0,5,5,0,39,39,0,,
+bus,484,484,Holy Redmr Hosptl to Cottmn-Torrsdl,3,true,added,0,2,2,0,110,110,0,,
+bus,490,490,Fox Chase Loop to Verree-Marchman,3,true,added,0,2,2,0,40,40,0,,
+bus,492,492,Bustletn-Rennard to Verree-Marchman,3,true,added,0,9,9,0,55,55,0,,
+bus,495,495,Southmptn-Worthngtn to 10th-Lycomng,3,true,added,0,2,2,0,205,205,0,,
+bus,72,72,Cedarbrook Plaza to Frankford Trans,3,false,added,0,66,66,0,102,102,0,new,true
+bus,76,76,Rising Sun-Olney to Columbus Comm,3,false,added,0,69,69,0,147,147,0,new,true
+bus,1,1,Parx Casino to 54th-City,3,false,changed,52,54,2,250,251,1,0,,
+bus,103,103,Ardmore to 69th St Transit Center,3,false,changed,57,57,0,87,89,3,1,,
+bus,104,104,West Chester U to 69th St TC,3,false,changed,109,109,0,222,224,3,1,,
+bus,105,105,Paoli to 69th St Transit Center,3,false,changed,53,71,18,101,181,116,36,routing,true
+bus,107,107,Lawrence Park to 69th St TC,3,false,changed,41,47,6,188,190,3,1,,
+bus,108,108,UPS/Airport to 69th St Transit Ctr,3,false,changed,159,159,0,166,173,8,1,,
+bus,109,109,Chester Transit Ctr to 69th St TC,3,false,changed,119,119,0,156,157,3,2,,
+bus,110,110,Penn State U to 69th St Transit Ctr,3,false,changed,72,77,5,146,148,3,1,,
+bus,111,111,Chadds Ford to 69th St Transit Ctr,3,false,changed,63,64,1,133,132,1,2,,
+bus,112,112,DCCC to 69th St Transit Center,3,false,changed,53,53,0,95,96,1,0,,
+bus,113,113,Claymont TC to 69th St Transit Ctr,3,false,changed,151,151,0,279,280,2,1,,
+bus,115,115,DCCC/Darby Transit Ctr to Airport,3,false,changed,44,47,3,240,240,0,0,,
+bus,120,120,Cheyney U to 69th St Transit Center,3,false,changed,18,26,8,150,151,1,0,,
+bus,123,123,King of Prussia to 69th St TC,3,false,changed,53,53,0,62,63,1,0,,
+bus,124,124,Chesterbrook to 13th-Market,3,false,changed,55,55,0,89,87,12,14,,
+bus,125,125,Valley Forge to 13th-Market,3,false,changed,64,64,0,88,86,12,14,,
+bus,126,126,Lawrence Park via Manoa to 69th TC,3,false,changed,40,40,0,112,113,1,0,,
+bus,129,129,Frankford-Knights to Oxford Valley,3,false,changed,35,35,0,201,202,1,0,,
+bus,14,14,FTC to Neshaminy/Oxford Valley,3,false,changed,165,173,8,222,217,3,8,,
+bus,150,150,Parx Casino to Plymouth Meeting,3,false,changed,11,10,-1,11,11,0,0,,
+bus,17,17,Front-Mkt to 20-Johnston,3,false,changed,190,174,-16,115,93,0,22,routing;frequency,true
+bus,18,18,Fox Chase to Cedarbrook Plaza,3,false,changed,185,196,11,216,217,1,0,,
+bus,19,19,Torresdale Station to Frankford TC,3,false,changed,49,49,0,177,157,0,20,,
+bus,2,2,20-Johnston to Pulaski-Hunting Park,3,false,changed,125,127,2,177,177,0,0,,
+bus,20,20,Philadelphia Mills to Frankford TC,3,false,changed,146,151,5,229,232,3,0,,
+bus,25,25,Frankford TC to Front-Spring Garden,3,false,changed,105,149,44,190,147,30,73,routing;frequency,true
+bus,26,26,Frankford TC to Chelten Av Station,3,false,changed,153,183,30,218,219,1,0,,
+bus,27,27,Broad-Carpenter to Plymouth Meeting,3,false,changed,113,120,7,156,156,0,0,,
+bus,28,28,Fern Rock TC to Torresdale-Cottman,3,false,changed,64,65,1,203,203,0,0,,
+bus,29,29,Pier 70 to 33rd-Dickinson,3,false,changed,144,147,3,73,73,0,0,,
+bus,3,3,33rd-Cecil B. Moore to Frankford TC,3,false,changed,165,171,6,144,144,0,0,,
+bus,30,30,Gray 30th St Station to 69th St TC,3,false,changed,59,59,0,120,121,2,1,,
+bus,31,31,City Hall to 76th-City,3,false,changed,88,88,0,161,164,7,4,,
+bus,310,310,Horsham Loop,3,false,changed,34,35,1,31,31,0,0,,
+bus,32,32,Broad-Carpenter to Ridge-Lyceum,3,false,changed,161,96,-65,156,157,1,0,frequency,true
+bus,33,33,5th-Market to 23rd-Venango,3,false,changed,184,185,1,104,104,0,0,,
+bus,37,37,Chester Transit Ctr to Broad-Snyder,3,false,changed,107,107,0,186,187,1,0,,
+bus,39,39,Richmond-Cumberland to 33rd-Dauphin,3,false,changed,92,70,-22,114,114,0,0,frequency,true
+bus,4,4,Broad-Pattison to Fern Rock TC,3,false,changed,101,73,-28,202,202,0,0,frequency,true
+bus,41,41,Chelten-Wissahckn to Richmnd-Orthdx,3,false,changed,76,76,0,154,155,1,0,,
+bus,43,43,Richmond-Cumberland to 50th-Parksde,3,false,changed,90,98,8,115,115,0,0,,
+bus,44,44,Front-Market to Ardmore,3,false,changed,104,64,-40,189,118,4,75,routing;frequency,true
+bus,45,45,Navy Yard/Brd-Oregon to 12th-Noble,3,false,changed,199,164,-35,77,96,20,1,routing;frequency,true
+bus,46,46,58th-Baltimore to 63rd-Malvern,3,false,changed,155,142,-13,65,64,0,1,,
+bus,47,47,Whitman Plaza to 5th-Godfrey,3,false,changed,214,238,24,199,200,1,0,,
+bus,48,48,Front-Market to 27th-Allegheny,3,false,changed,150,150,0,123,121,0,2,,
+bus,49,49,33rd-Dauphin to 40th-Baltimore,3,false,changed,112,93,-19,118,93,64,89,routing;frequency,true
+bus,51,51,Plymth Mtg/Chestnt Hill to Olney TC,3,false,changed,172,187,15,172,173,1,0,,
+bus,52,52,49th-Woodlnd to Wiss TC/Parksd Lp,3,false,changed,222,223,1,190,131,0,59,routing,true
+bus,53,53,Emlen-Carpenter to Rich-Westmorland,3,false,changed,86,91,5,119,149,54,24,routing;frequency,true
+bus,54,54,Richmond-Cambria to 33rd-Dauphin,3,false,changed,134,130,-4,107,107,0,0,,
+bus,56,56,23rd-Venango to Torresdale-Cottman,3,false,changed,192,194,2,160,164,4,0,,
+bus,57,57,WhitmnPlz to RisngSun-Olney/FernRck,3,false,changed,163,158,-5,261,257,9,13,routing;frequency,true
+bus,58,58,Neshaminy/Somerton to Frankford TC,3,false,changed,167,170,3,275,276,1,0,,
+bus,59,59,Castor-Bustleton to Arrott TC,11,false,changed,136,146,10,73,73,0,0,,
+bus,60,60,Wiss TC/35-Algny to Rich-Westmrlnd,3,false,changed,191,227,36,109,125,23,7,routing;frequency,true
+bus,61,61,9th-Market to Manayunk,3,false,changed,124,119,-5,136,152,33,17,routing,true
+bus,63,63,Lanknau/Overbrk to ColCom/FdCtr,3,false,changed,197,212,15,216,217,1,0,,
+bus,64,64,50th-Parkside to Pier 70,3,false,changed,120,139,19,159,145,8,22,routing;frequency,true
+bus,65,65,Germantown-Chelten to 69th St TC,3,false,changed,166,166,0,130,132,3,1,,
+bus,66,66,Frankford TC to Frankford-Knights,11,false,changed,266,282,16,91,91,0,0,,
+bus,67,67,Phila Mills/Bustletn to Frankfrd TC,3,false,changed,118,133,15,265,267,2,0,,
+bus,68,68,Broad-Oregon to UPS/69th St TC,3,false,changed,80,82,2,158,159,2,1,,
+bus,70,70,Frank-Grg/Torsdl-Cottmn to FernRock,3,false,changed,158,174,16,185,187,2,0,,
+bus,73,73,Frankford TC to Richmnd-Westmorelnd,3,false,changed,102,75,-27,68,69,1,0,frequency,true
+bus,79,79,Columbus Commons to 29th-Snyder,3,false,changed,159,176,17,69,101,37,5,routing;frequency,true
+bus,8,8,Olney TC to Frankford TC,3,false,changed,64,71,7,26,28,2,0,,
+bus,82,82,Wisshkn TC/Henry-Midvl to FrankfdTC,3,false,changed,181,201,20,145,146,1,0,,
+bus,84,84,Bustletn-CountyLn/PhilaMills to FTC,3,false,changed,77,87,10,271,272,1,0,,
+bus,88,88,Bethayres/Frankford-Gregg to FTC,3,false,changed,72,77,5,185,186,1,0,,
+bus,9,9,4th-Walnut to Andorra,3,false,changed,107,109,2,110,111,1,0,,
+bus,94,94,Montgomery Mall to Chestnut Hill,3,false,changed,27,31,4,95,95,0,0,,
+bus,BLVDDIR,BLVDDIR,Blvd Direct Neshaminy Mall to FTC,3,false,changed,141,151,10,20,20,0,0,,
+bus,D1,D1,Route 101,0,false,changed,100,102,2,69,70,1,0,,
+bus,D2,D2,Route 102,0,false,changed,98,110,12,50,51,1,0,,
+bus,K,K,Ridge-Midvale to Arrott Transit Ctr,3,false,changed,142,152,10,171,171,0,0,,
+bus,L1_OWL,L1 OWL,Midnight-5am Service (Bus) for L1,3,false,changed,39,39,0,56,56,4,4,,
+bus,M1,M1,Norristown High Speed Line Local,1,false,changed,126,126,0,42,44,2,0,,
+bus,M1_BUS,M1 Bus,NHSL Shuttle Bus,3,false,changed,126,130,4,2,5,3,0,,
+bus,T2,T2,13th St Yeadon or Darby Transit Center,0,false,changed,222,250,28,60,60,0,0,,
+bus,T3,T3,13th St to Yeadon or Darby Transit Center,0,false,changed,234,266,32,91,91,0,0,,
+bus,T5,T5,13th St to 80th St/Eastwick,0,false,changed,244,270,26,82,82,0,0,,
+bus,106,106,Paoli to 69th St Transit Center,3,false,removed,38,0,-38,174,0,0,174,discontinued,true
+bus,35,35,Manayunk Roxborough Loop,3,false,removed,17,0,-17,60,0,0,60,discontinued,true
+bus,47M,47M,Whitmn Plz to 7th-Spg Grd via 9thSt,3,false,removed,31,0,-31,84,0,0,84,discontinued,true
+bus,62,62,9th-Market to Andorra,3,false,removed,8,0,-8,116,0,0,116,discontinued,true
+bus,78,78,Express Cornwells Hghts to Ctr City,3,false,removed,2,0,-2,6,0,0,6,discontinued,true
+bus,80,80,Express Horsham to Olney TC,3,false,removed,7,0,-7,37,0,0,37,discontinued,true
+bus,89,89,Front-Dauphin to Arrott Transit Ctr,3,false,removed,76,0,-76,170,0,0,170,discontinued,true
+bus,WTR_BUS,WTR Bus,West Trenton Shuttle Bus,3,false,removed,38,0,-38,2,0,0,2,,
+bus,114,114,Wawa Station to Darby Transit Ctr,3,false,unchanged,66,66,0,254,254,0,0,,
+bus,117,117,Penn State U to I-95 Industrial Pk,3,false,unchanged,67,67,0,191,191,0,0,,
+bus,118,118,Newtown Square to Chester TC,3,false,unchanged,29,29,0,129,129,0,0,,
+bus,119,119,Cheyney U to Chester Transit Center,3,false,unchanged,36,36,0,166,166,0,0,,
+bus,12,12,Columbus-Dock to 50th-Woodland,3,false,unchanged,98,98,0,95,95,0,0,,
+bus,127,127,Trenton Transit Ctr to OxfordValley,3,false,unchanged,26,26,0,122,122,0,0,,
+bus,128,128,Neshaminy to Oxford Valley Mall,3,false,unchanged,21,21,0,165,165,0,0,,
+bus,130,130,BCCC to Frankford-Knights,3,false,unchanged,33,33,0,165,165,0,0,,
+bus,131,131,Audubon to Norristown Transit Ctr,3,false,unchanged,46,46,0,67,67,0,0,,
+bus,132,132,Telford to Montgomery Mall,3,false,unchanged,28,28,0,107,107,0,0,,
+bus,133,133,Frankford-Knights to Bensalem,3,false,unchanged,11,11,0,51,51,0,0,,
+bus,135,135,West Chester TC to Coatesville,3,false,unchanged,31,31,0,134,134,0,0,,
+bus,139,139,Limerick to King of Prussia,3,false,unchanged,32,32,0,113,113,0,0,,
+bus,16,16,City Hall to Cheltenham-Ogontz,3,false,unchanged,107,107,0,162,162,0,0,,
+bus,201,201,Ft Wash Office Ctr to Fort Wash Sta,3,false,unchanged,33,33,0,27,27,0,0,,
+bus,204,204,Eagleview to Paoli Train Station,3,false,unchanged,24,24,0,83,83,0,0,,
+bus,206,206,Commons at Great Vly to Paoli Sta,3,false,unchanged,15,15,0,48,48,0,0,,
+bus,21,21,Columbus-Dock to 69th St TC,3,false,unchanged,202,202,0,128,128,0,0,,
+bus,22,22,Warminster/Willow Grove to Olney TC,3,false,unchanged,93,93,0,228,228,0,0,,
+bus,23,23,11th Market to Chestnut Hill,3,false,unchanged,225,225,0,205,205,0,0,,
+bus,24,24,Southamptn/Rockldge to Frankford TC,3,false,unchanged,72,72,0,183,183,0,0,,
+bus,38,38,5th-Market to Wissahickon TC,3,false,unchanged,93,93,0,138,138,0,0,,
+bus,40,40,2nd-Lombard to Conshohocken-Monumnt,3,false,unchanged,159,159,0,175,175,0,0,,
+bus,42,42,2nd-Spruce to 61st-Pine/Wycombe,3,false,unchanged,216,216,0,148,148,0,0,,
+bus,5,5,2nd-Market to Frankford Transit Ctr,3,false,unchanged,96,96,0,116,116,0,0,,
+bus,50,50,Parx to Frankford Transit Center,3,false,unchanged,66,66,0,128,128,0,0,,
+bus,55,55,Doylestown/Willow Grove to Olney TC,3,false,unchanged,120,120,0,262,262,0,0,,
+bus,6,6,Cheltenham-Ogontz to Olney TC,3,false,unchanged,172,172,0,59,59,0,0,,
+bus,7,7,Pier 70 to 33rd-Dauphin,3,false,unchanged,103,103,0,219,219,0,0,,
+bus,71,71,Broad-Erie to Cheltenham-Ogontz,3,false,unchanged,109,109,0,161,161,0,0,,
+bus,75,75,Wayne Junct to Arrott Transit Ctr,11,false,unchanged,92,92,0,93,93,0,0,,
+bus,77,77,Roosevelt-Cottman to Chestnut Hill,3,false,unchanged,26,26,0,172,172,0,0,,
+bus,81,81,Broad-Erie to Cheltenham-Ogntz,3,false,unchanged,107,107,0,137,137,0,0,,
+bus,90,90,Plymouth Mtng. to Norristown TC,3,false,unchanged,33,33,0,100,100,0,0,,
+bus,92,92,West Chester to King of Prussia,3,false,unchanged,24,24,0,160,160,0,0,,
+bus,93,93,Pottstown to Norristown Transit Ctr,3,false,unchanged,51,51,0,142,142,0,0,,
+bus,95,95,Gulph Mills to Willow Grove Mall,3,false,unchanged,29,29,0,164,164,0,0,,
+bus,96,96,Lansdale to Norristown Transit Ctr,3,false,unchanged,66,66,0,103,103,0,0,,
+bus,97,97,Chestnut Hill to Norristown TC,3,false,unchanged,40,40,0,147,147,0,0,,
+bus,98,98,Plymouth Mtng to Norristown TC,3,false,unchanged,60,60,0,75,75,0,0,,
+bus,99,99,Phoenixville to Norristown TC,3,false,unchanged,62,62,0,127,127,0,0,,
+bus,B1,B1,Broad Street Line Local,1,false,unchanged,280,280,0,43,43,0,0,,
+bus,B1_OWL,B1 OWL,Midnight-5am Service (Bus) for B1,3,false,unchanged,49,49,0,58,58,0,0,,
+bus,B2,B2,Broad Street Line Express,1,false,unchanged,118,118,0,15,15,0,0,,
+bus,B3,B3,Broad-Ridge Spur,1,false,unchanged,170,170,0,15,15,0,0,,
+bus,G1,G1,63rd-Girard to Richmond-Westmorelnd,0,false,unchanged,232,232,0,115,115,0,0,,
+bus,L1,L1,Market-Frankford Line All Stops,1,false,unchanged,332,332,0,56,56,0,0,,
+bus,LUCYGO,LUCYGO,Gold Loop through University City,3,false,unchanged,49,49,0,18,18,0,0,,
+bus,LUCYGR,LUCYGR,Green Loop through University City,3,false,unchanged,43,43,0,20,20,0,0,,
+bus,T1,T1,13th St to 63rd-Malvern/Overbrook,0,false,unchanged,228,228,0,73,73,0,0,,
+bus,T4,T4,13th St to Darby Transit Center,0,false,unchanged,196,196,0,91,91,0,0,,
+rail,WTR,WTR,West Trenton Line,2,false,changed,38,42,4,20,21,1,0,,
+rail,AIR,AIR,Airport Line,2,false,unchanged,78,78,0,10,10,0,0,,
+rail,CHE,CHE,Chestnut Hill East Line,2,false,unchanged,41,41,0,14,14,0,0,,
+rail,CHW,CHW,Chestnut Hill West Line,2,false,unchanged,42,42,0,14,14,0,0,,
+rail,CYN,CYN,Cynwyd Line,2,false,unchanged,12,12,0,5,5,0,0,,
+rail,FOX,FOX,Fox Chase Line,2,false,unchanged,41,41,0,10,10,0,0,,
+rail,LAN,LAN,Lansdale/Doylestown Line,2,false,unchanged,56,56,0,29,29,0,0,,
+rail,MED,MED,Media/Wawa Line,2,false,unchanged,56,56,0,20,20,0,0,,
+rail,NOR,NOR,Manayunk/Norristown Line,2,false,unchanged,53,53,0,17,17,0,0,,
+rail,PAO,PAO,Paoli/Thorndale Line,2,false,unchanged,65,65,0,26,26,0,0,,
+rail,TRE,TRE,Trenton Line,2,false,unchanged,52,52,0,15,15,0,0,,
+rail,WAR,WAR,Warminster Line,2,false,unchanged,51,51,0,16,16,0,0,,
+rail,WIL,WIL,Wilmington/Newark Line,2,false,unchanged,45,45,0,22,22,0,0,,
