@@ -78,4 +78,8 @@ default is Java 27), Census API, MapLibre GL JS with no build step.
 
 Commands: `uv sync`, `uv run pytest`, `uv run ruff check`,
 `uv run ruff format`, `uv run python -m septa_analysis.diff` (route diff
-for the feeds in `config/feeds.toml`).
+for the feeds in `config/feeds.toml`, tagged with
+`config/phase_changes.toml`), then `uv run python -m
+septa_analysis.route_map` (GeoJSON and check map from that diff). DuckDB
+connections come from `db.connect()` (spatial loaded; extensions in
+`.duckdb/`).

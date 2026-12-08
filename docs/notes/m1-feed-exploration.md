@@ -79,3 +79,28 @@ No date is covered by both bus feeds: pick a comparable weekday in each.
 - Many routes changed `route_color` in 232; ignore cosmetic fields when
   deciding a route "changed".
 - New route IDs 72 and 76 appear in the post feed, matching Phase 1.
+
+## Route diff vs. SEPTA's Phase 1 list
+
+From `data/outputs/route_diff_pre_phase1_post_phase1.csv` (Aug 12 vs
+Aug 26) and SEPTA's graphic (`data/raw/septa_phase1_changes_20261208.png`,
+transcribed in `config/phase_changes.toml`).
+
+- All 26 listed routes agree with the diff: new 72, 76 are added;
+  discontinued 35, 47M, 62, 78, 80, 89, 106 are removed; all 13 routing
+  changes serve a different stop set; all 14 frequency changes have a
+  different weekday trip count.
+- The graphic highlights some route numbers in red with no legend
+  (routing: 17, 25, 52, 57, 60, 64, 79; frequency: 17, 25, 57, 60, 64, 79).
+  Meaning unknown; not recorded in config.
+- The four frequency-only routes all lost weekday trips: 4 (-28), 32 (-65),
+  39 (-22), 73 (-27).
+- 66 other non-school bus routes differ (background changes). Mostly small,
+  but some gain many trips: T3 +32, 26 +30, T2 +28, T5 +26, 47 +24, 82 +20;
+  route 19 loses 20 stops; 124/125 swap about 12-14 stops. Some of the
+  trip gains may be school-day extras on regular routes (the pre date is
+  in summer break), not only the 400-series school routes.
+- `WTR_BUS` (West Trenton shuttle) shows as removed: construction, not
+  Phase 1.
+- The outline's background table said "6 route extensions"; SEPTA's
+  graphic lists 13 routing changes (outline corrected 2026-12-08).
