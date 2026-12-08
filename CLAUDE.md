@@ -20,6 +20,7 @@ section heading and read that range.
 
 | File | Holds | Read when |
 | --- | --- | --- |
+| `docs/todo.md` | Open work in order, with the next concrete step | Start of every session; update it at handoff |
 | `docs/outline.md` | Research questions, data sources, milestones (M0-M7) with checks, method pitfalls, publishing plan | Starting a milestone; checking a method against the pitfalls list |
 | `docs/decisions.md` | Owner's method decisions and reasoning | Any task touching a definition or method choice |
 | `docs/learning-log.md` | Owner's per-session notes | Rarely; the owner writes it |
@@ -68,9 +69,13 @@ write it, ask.
 
 ## Stack
 
-Python 3.13 with uv, pytest, ruff. Planned, added when a milestone needs
-them: geopandas, DuckDB (spatial), r5py (needs Java 21; the machine default
-is Java 27), Census API, MapLibre GL JS with no build step.
+Python 3.13 with uv, pytest, ruff, polars, DuckDB. Owner's choice: polars
+and DuckDB for all data work, no pandas in project code except at the r5py
+boundary in `access.py` (convert with `pl.from_pandas` right away). Read
+GTFS and output CSVs with IDs as strings. Planned, added when a milestone
+needs them: DuckDB spatial/h3 extensions, r5py (needs Java 21; the machine
+default is Java 27), Census API, MapLibre GL JS with no build step.
 
 Commands: `uv sync`, `uv run pytest`, `uv run ruff check`,
-`uv run ruff format`.
+`uv run ruff format`, `uv run python -m septa_analysis.diff` (route diff
+for the feeds in `config/feeds.toml`).
