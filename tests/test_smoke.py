@@ -1,4 +1,4 @@
 def test_package_imports():
-    import phl_reach
+    import septa_analysis
 
-    assert phl_reach.__doc__
+    assert septa_analysis.__doc__

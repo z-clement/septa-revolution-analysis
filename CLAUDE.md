@@ -62,7 +62,7 @@ write it, ask.
 
 - Commits you author end with a `Co-Authored-By: Claude` trailer.
 - Never edit files in `data/raw/`.
-- Logic belongs in `src/phl_reach/`; notebooks are for exploration.
+- Logic belongs in `src/septa_analysis/`; notebooks are for exploration.
 - Every number in published writing must trace to a file in `data/outputs/`.
 
 ## Stack

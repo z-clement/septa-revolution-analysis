@@ -64,7 +64,7 @@ septa-revolution-analysis/
     raw/                 # untouched downloads (gitignored)
     interim/             # cleaned inputs (gitignored)
     outputs/             # published results (committed, small)
-  src/phl_reach/
+  src/septa_analysis/
     feeds.py             # download and pick GTFS versions
     diff.py              # what changed between two feeds
     frequency.py         # frequent-service stops and walksheds
