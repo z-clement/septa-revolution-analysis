@@ -5,7 +5,10 @@ description = "How SEPTA's New Bus Network changed transit access in Philadelphi
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.1",
+    "polars>=2.2.0",
+]
 
 [dependency-groups]
 dev = [
