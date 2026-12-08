@@ -119,11 +119,13 @@ def read_table(
     table: str,
     raw_dir: Path = paths.RAW,
     interim_dir: Path = paths.INTERIM,
+    columns: list[str] | None = None,
 ) -> pl.DataFrame:
     """Read one GTFS table (e.g. "trips") for one mode, all columns as strings.
 
     Unpacks the feed first if needed. Cast columns you need as numbers or
-    dates yourself, so every conversion is a visible choice.
+    dates yourself, so every conversion is a visible choice. Pass `columns`
+    to read only those (worth it for stop_times, which has millions of rows).
     """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}, got {mode!r}")
@@ -131,4 +133,4 @@ def read_table(
     path = folder / f"{table}.txt"
     if not path.exists():
         raise FileNotFoundError(f"{feed.label} {mode} feed has no {table}.txt")
-    return pl.read_csv(path, infer_schema=False)
+    return pl.read_csv(path, infer_schema=False, columns=columns)

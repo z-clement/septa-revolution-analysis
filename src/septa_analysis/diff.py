@@ -1,8 +1,241 @@
 """Compare two feed versions: what changed between them.
 
-Responsibility: given two loaded feeds and a service date for each,
-report routes added, removed and changed, and trips per route on that day.
-Results are written to data/outputs/ so published numbers trace to a file.
+Responsibility: given two feeds and a service date for each, report every
+route active on either date, with its trips and stops served that day, and
+classify it as added, removed, changed or unchanged. Results are written to
+data/outputs/ so published numbers trace to a file.
+
+Run: uv run python -m septa_analysis.diff [before_label] [after_label]
 
 Inputs come from feeds.py; this module does not read zips itself.
 """
+
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+
+from septa_analysis import feeds, paths
+
+WEEKDAYS = (
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+)
+
+# route_id renames between feed versions (old -> new), so a renamed route is
+# compared with itself instead of showing as removed plus added.
+# Source: SEPTA release notes for v202608232 ("Mann Loop has changed to MANN").
+ROUTE_RENAMES = {"MANNLP": "MANN"}
+
+# SEPTA numbers its school-trip routes 400-499 (see
+# docs/notes/m1-feed-exploration.md). Matched on route_short_name.
+SCHOOL_ROUTE_PATTERN = r"^4\d\d$"
+
+
+def active_service_ids(
+    calendar: pl.DataFrame | None, calendar_dates: pl.DataFrame | None, day: date
+) -> set[str]:
+    """Service IDs running on `day`, by the GTFS calendar rule.
+
+    (Regular pattern from calendar.txt, minus removals on that date, plus
+    additions on that date.) Either table may be None: some feeds use only
+    one of them.
+    """
+    ymd = day.strftime("%Y%m%d")  # GTFS dates are YYYYMMDD strings
+    regular: set[str] = set()
+    if calendar is not None:
+        # YYYYMMDD strings sort in date order, so string comparison is safe.
+        regular = set(
+            calendar.filter(
+                (pl.col("start_date") <= ymd)
+                & (pl.col("end_date") >= ymd)
+                & (pl.col(WEEKDAYS[day.weekday()]) == "1")
+            )["service_id"].to_list()
+        )
+    added: set[str] = set()
+    removed: set[str] = set()
+    if calendar_dates is not None:
+        on_day = calendar_dates.filter(pl.col("date") == ymd)
+        added = set(on_day.filter(pl.col("exception_type") == "1")["service_id"])
+        removed = set(on_day.filter(pl.col("exception_type") == "2")["service_id"])
+    return (regular - removed) | added
+
+
+def _read_optional(feed: feeds.Feed, mode: feeds.Mode, table: str, **kw):
+    try:
+        return feeds.read_table(feed, mode, table, **kw)
+    except FileNotFoundError:
+        return None
+
+
+def route_summary(
+    feed: feeds.Feed,
+    day: date | None = None,
+    raw_dir: Path = paths.RAW,
+    interim_dir: Path = paths.INTERIM,
+) -> pl.DataFrame:
+    """One row per (mode, route_id) active on `day`.
+
+    Columns: mode, route_id, route_short_name, route_long_name, route_type,
+    is_school, trips (count that day), stops (list of stop_ids served).
+    Routes listed in routes.txt but with no trips that day are left out,
+    which is how discontinued-but-retained routes drop away.
+    """
+    day = day or feed.service_date
+    if day is None:
+        raise ValueError(f"Feed {feed.label} has no service_date set")
+    kw = {"raw_dir": raw_dir, "interim_dir": interim_dir}
+
+    frames = []
+    for mode in feeds.MODES:
+        sids = active_service_ids(
+            _read_optional(feed, mode, "calendar", **kw),
+            _read_optional(feed, mode, "calendar_dates", **kw),
+            day,
+        )
+        trips = feeds.read_table(
+            feed, mode, "trips", columns=["route_id", "service_id", "trip_id"], **kw
+        ).filter(pl.col("service_id").is_in(list(sids)))
+        stop_times = feeds.read_table(
+            feed, mode, "stop_times", columns=["trip_id", "stop_id"], **kw
+        )
+        routes = feeds.read_table(
+            feed,
+            mode,
+            "routes",
+            columns=["route_id", "route_short_name", "route_long_name", "route_type"],
+            **kw,
+        )
+
+        trip_counts = trips.group_by("route_id").agg(pl.len().alias("trips"))
+        stops = (
+            stop_times.join(trips.select("trip_id", "route_id"), on="trip_id")
+            .group_by("route_id")
+            .agg(pl.col("stop_id").unique().sort().alias("stops"))
+        )
+        frames.append(
+            trip_counts.join(stops, on="route_id", how="left")
+            .join(routes, on="route_id", how="left")
+            .with_columns(pl.lit(mode).alias("mode"))
+        )
+
+    return (
+        pl.concat(frames)
+        .with_columns(
+            pl.col("route_id").replace(ROUTE_RENAMES),
+            pl.col("route_short_name")
+            .str.contains(SCHOOL_ROUTE_PATTERN)
+            .fill_null(False)
+            .alias("is_school"),
+        )
+        .select(
+            "mode",
+            "route_id",
+            "route_short_name",
+            "route_long_name",
+            "route_type",
+            "is_school",
+            "trips",
+            "stops",
+        )
+        .sort("mode", "route_id")
+    )
+
+
+def compare(before: pl.DataFrame, after: pl.DataFrame) -> pl.DataFrame:
+    """Join two route summaries and classify each route.
+
+    status: "added" (only after), "removed" (only before), "changed" (trip
+    count or stops served differ), "unchanged". Names and route_type come
+    from the after feed when the route exists there.
+    """
+    keys = ["mode", "route_id"]
+    info = ["route_short_name", "route_long_name", "route_type", "is_school"]
+    joined = before.join(
+        after, on=keys, how="full", coalesce=True, suffix="_after"
+    ).rename({c: f"{c}_before" for c in [*info, "trips", "stops"]})
+
+    empty = pl.lit([], dtype=pl.List(pl.String))
+    stops_b = pl.col("stops_before").fill_null(empty)
+    stops_a = pl.col("stops_after").fill_null(empty)
+    # Counts from pl.len() are unsigned; cast so decreases go negative
+    # instead of wrapping around to ~4.29 billion.
+    trips_b = pl.col("trips_before").cast(pl.Int64).fill_null(0)
+    trips_a = pl.col("trips_after").cast(pl.Int64).fill_null(0)
+
+    return (
+        joined.with_columns(
+            *[pl.coalesce(f"{c}_after", f"{c}_before").alias(c) for c in info],
+            trips_b.alias("trips_before"),
+            trips_a.alias("trips_after"),
+            (trips_a - trips_b).alias("trip_change"),
+            stops_b.list.len().alias("stops_before"),
+            stops_a.list.len().alias("stops_after"),
+            stops_a.list.set_difference(stops_b).list.len().alias("stops_added"),
+            stops_b.list.set_difference(stops_a).list.len().alias("stops_removed"),
+        )
+        .with_columns(
+            pl.when(pl.col("trips_before") == 0)
+            .then(pl.lit("added"))
+            .when(pl.col("trips_after") == 0)
+            .then(pl.lit("removed"))
+            .when(
+                (pl.col("trip_change") != 0)
+                | (pl.col("stops_added") > 0)
+                | (pl.col("stops_removed") > 0)
+            )
+            .then(pl.lit("changed"))
+            .otherwise(pl.lit("unchanged"))
+            .alias("status")
+        )
+        .select(
+            *keys,
+            *info,
+            "status",
+            "trips_before",
+            "trips_after",
+            "trip_change",
+            "stops_before",
+            "stops_after",
+            "stops_added",
+            "stops_removed",
+        )
+        .sort("mode", "status", "route_id")
+    )
+
+
+def run(
+    before_label: str = "pre_phase1",
+    after_label: str = "post_phase1",
+    out_dir: Path = paths.OUTPUTS,
+) -> Path:
+    """Compare two registered feeds on their service dates and write a CSV."""
+    registry = feeds.load_registry()
+    before = feeds.get_feed(before_label, registry)
+    after = feeds.get_feed(after_label, registry)
+    result = compare(route_summary(before), route_summary(after))
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"route_diff_{before_label}_{after_label}.csv"
+    result.write_csv(out)
+
+    print(
+        f"{before.version} ({before.service_date}) -> "
+        f"{after.version} ({after.service_date})"
+    )
+    print(result.group_by("mode", "status", "is_school").len().sort(pl.all()))
+    print(f"Wrote {out}")
+    return out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        run(sys.argv[1], sys.argv[2])
+    else:
+        run()

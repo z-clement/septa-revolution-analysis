@@ -1,5 +1,3 @@
-import io
-import zipfile
 from datetime import date
 
 import pytest
@@ -18,27 +16,11 @@ RAIL_FILES = {
 }
 
 
-def _zip_bytes(files: dict[str, str | bytes]) -> bytes:
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
-        for name, content in files.items():
-            z.writestr(name, content)
-    return buf.getvalue()
-
-
 @pytest.fixture
-def raw_dir(tmp_path):
+def raw_dir(tmp_path, write_raw_feed):
     """A raw folder holding one SEPTA-style nested zip."""
-    raw = tmp_path / "raw"
-    raw.mkdir()
-    outer = _zip_bytes(
-        {
-            "google_bus.zip": _zip_bytes(BUS_FILES),
-            "google_rail.zip": _zip_bytes(RAIL_FILES),
-        }
-    )
-    (raw / "feed.zip").write_bytes(outer)
-    return raw
+    write_raw_feed(tmp_path / "raw" / "feed.zip", BUS_FILES, RAIL_FILES)
+    return tmp_path / "raw"
 
 
 @pytest.fixture
@@ -109,12 +91,8 @@ def test_unpack_leaves_raw_untouched(raw_dir, tmp_path, feed):
     assert before == after
 
 
-def test_unpack_missing_nested_zip_cleans_up(tmp_path, feed):
-    raw = tmp_path / "raw"
-    raw.mkdir()
-    (raw / "feed.zip").write_bytes(
-        _zip_bytes({"google_bus.zip": _zip_bytes(BUS_FILES)})
-    )
+def test_unpack_missing_nested_zip_cleans_up(tmp_path, feed, write_raw_feed):
+    raw = write_raw_feed(tmp_path / "raw" / "feed.zip", BUS_FILES, None).parent
     interim = tmp_path / "interim"
     with pytest.raises(ValueError, match="google_rail.zip"):
         feeds.unpack(feed, raw_dir=raw, interim_dir=interim)
